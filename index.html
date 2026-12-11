@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tu barrio, tus reglas</title>
+<meta name="description" content="Propuesta universitaria de un proyecto de participación juvenil para jóvenes de 14 a 18 años.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--accent:#C8F25A;--ink:#141414;--ground:#FBFAF6;--muted:#55554F;--line:#E3E1D8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:17px;line-height:1.5}
+a{color:#2347E8}
+button,input{font:inherit}
+button{cursor:pointer}
+.display{font-family:'Space Grotesk',sans-serif;font-weight:700}
+.wrap{max-width:1080px;margin:0 auto;padding-left:24px;padding-right:24px}
+.notice{background:#141414;color:#FBFAF6;font-size:14px;text-align:center;padding:10px 16px}
+.notice strong{color:var(--accent)}
+header{border-bottom:1px solid var(--line)}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:14px}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;font-size:15px;border:2px solid var(--ink)}
+.pill.big{min-height:52px;padding:0 26px;font-size:17px}
+.pill.accent{background:var(--accent);color:var(--ink)}
+.pill.ghost{background:transparent;color:var(--ink)}
+h2{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0}
+.hero{display:flex;flex-wrap:wrap;gap:40px;align-items:center;padding-top:56px;padding-bottom:64px}
+.hero>div{flex:1 1 380px;min-width:0}
+.tag{display:inline-block;padding:6px 14px;border-radius:999px;background:var(--accent);font-size:14px;font-weight:600;margin-bottom:20px}
+h1{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(48px,8vw,96px);line-height:.95;letter-spacing:-.03em;margin:0 0 20px}
+.plaza{border:2px solid var(--ink);border-radius:24px;padding:24px;min-height:220px;display:flex;flex-direction:column;gap:14px;transition:background .3s;background:#DEDCD3}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.track{height:10px;border-radius:999px;background:rgba(20,20,20,.12);overflow:hidden}
+.track.light{background:var(--line)}
+.fill{height:100%;width:0;background:var(--ink);border-radius:999px;transition:width .3s}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:6px 12px;border-radius:999px;background:var(--ink);color:#fff;font-size:14px;font-weight:600}
+.ideas{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-top:16px}
+.idea{min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:2px solid #D9D7CE;border-radius:16px;background:#fff;color:var(--ink);font-weight:600;font-size:15px;transition:background .2s}
+.idea[aria-pressed=true]{background:var(--accent);border-color:var(--ink)}
+.dark{background:var(--ink);color:var(--ground)}
+.quiz{max-width:720px;margin:0 auto;padding:72px 24px}
+.card{background:var(--ground);color:var(--ink);border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:24px}
+.q{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(24px,4vw,32px);line-height:1.2;margin:0}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.choice{min-height:60px;border:2px solid var(--ink);border-radius:16px;background:#fff;color:var(--ink);font-weight:700;font-size:18px}
+.choice.yes{background:var(--accent)}
+.fb{border-radius:16px;padding:18px 20px}
+.fb p{margin:0}
+.fb .t{font-weight:700;margin-bottom:4px}
+.fb.ok{background:#E3F4E6}.fb.ok .t{color:#1E6B34}
+.fb.no{background:#FBE4E2}.fb.no .t{color:#A3221B}
+.next{align-self:flex-end;min-height:52px;padding:0 26px;border:none;border-radius:999px;background:var(--ink);color:#fff;font-weight:600}
+.result{background:var(--accent);color:var(--ink);border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:16px}
+.levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0}
+.lv{min-height:72px;padding:12px;border:2px solid var(--ink);border-radius:16px;background:#fff;color:var(--ink);text-align:left;display:flex;flex-direction:column;gap:2px}
+.lv small{font-size:13px;font-weight:600;opacity:.75}
+.lv span{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px}
+.lv.done{background:var(--accent)}
+.lv.on{background:var(--ink);color:#fff}
+.box{border:2px solid var(--ink);border-radius:20px;padding:24px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;background:#fff}
+.box p{margin:0;font-size:19px;font-weight:500;flex:1 1 320px}
+.role{background:#2347E8;color:#fff;border-radius:28px;padding:40px 32px;display:flex;flex-wrap:wrap;gap:32px;align-items:center}
+.role>div{flex:1 1 300px;min-width:0}
+.roleout{background:#fff;color:var(--ink);border-radius:20px;min-height:96px;padding:20px;display:flex;align-items:center;justify-content:center;text-align:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:24px;margin-bottom:14px}
+.months{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-bottom:16px}
+.m{min-height:56px;border:2px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:16px}
+.m.past{background:#E6E4DB}.m.on{background:var(--accent)}
+form{display:flex;flex-direction:column;gap:16px}
+label{font-size:14px;font-weight:600}
+.field{display:flex;flex-direction:column;gap:6px}
+input[type=text]{min-height:52px;padding:0 16px;border:2px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink)}
+.check{display:flex;gap:10px;align-items:center}
+.check input{width:22px;height:22px;margin:0;flex:none}
+.check label{font-size:15px;font-weight:400}
+.small{margin:0;font-size:13px;color:var(--muted)}
+footer{background:var(--ink);color:#C9C8C1}
+.foot{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;font-size:14px;padding-top:32px;padding-bottom:32px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<div class="notice"><strong>Propuesta de un proyecto universitario.</strong> Este programa aún no existe: es una idea de estudiantes sobre participación juvenil.</div>
+
+<header>
+<div class="wrap bar">
+<div class="display" style="font-size:20px">[NOMBRE DEL PROYECTO]</div>
+<a href="#unete" class="pill">Me apunto</a>
+</div>
+</header>
+
+<section class="wrap hero">
+<div>
+<div class="tag">14-18 años · 5 amigos · se hace de verdad</div>
+<h1>Tu barrio,<br>tus reglas.</h1>
+<p style="font-size:20px;margin:0;color:#33332F;max-width:440px">Tú propones. Tú votas. Y se hace.</p>
+</div>
+<div>
+<div class="plaza" id="plaza">
+<div class="row"><span class="display" style="font-size:22px">Monta tu plaza</span><span class="display" style="font-size:18px" id="plazaCount">0/6</span></div>
+<div class="track"><div class="fill" id="plazaFill"></div></div>
+<p style="margin:0;font-weight:500" id="plazaMsg">Esta plaza está muerta. Toca ideas para revivirla.</p>
+<div class="chips" id="chips"></div>
+</div>
+<div class="ideas" id="ideas"></div>
+</div>
+</section>
+
+<section class="dark">
+<div class="quiz">
+<div class="row" style="margin-bottom:20px;align-items:baseline"><h2>¿Verdad o mito?</h2><span class="display" style="font-size:18px;color:var(--accent)" id="qCount">1/5</span></div>
+<div class="card" id="qCard">
+<p class="q" id="qText"></p>
+<div class="two" id="qBtns">
+<button type="button" class="choice yes" id="sayTrue">Verdad</button>
+<button type="button" class="choice" id="sayMyth">Mito</button>
+</div>
+<div id="qFb" hidden>
+<div class="fb" id="fbBox"><p class="t" id="fbTitle"></p><p id="fbWhy"></p></div>
+</div>
+<button type="button" class="next" id="qNext" hidden>Siguiente</button>
+</div>
+<div class="result" id="qResult" hidden>
+<p class="display" style="font-size:56px;line-height:1;margin:0" id="score"></p>
+<p style="margin:0;font-size:19px;font-weight:500" id="scoreMsg"></p>
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<a href="#unete" class="pill big">Me apunto</a>
+<button type="button" class="pill big ghost" id="qAgain">Otra vez</button>
+</div>
+</div>
+</div>
+</section>
+
+<section class="wrap" style="padding-top:72px;padding-bottom:40px">
+<h2 style="margin-bottom:8px">5 niveles hasta tu plaza</h2>
+<p style="margin:0 0 24px;color:var(--muted)">Toca cada nivel.</p>
+<div class="track light"><div class="fill" id="lvFill"></div></div>
+<div class="levels" id="levels"></div>
+<div class="box"><p id="lvText"></p><button type="button" class="pill big accent" id="lvNext">Siguiente nivel</button></div>
+</section>
+
+<section class="wrap" style="padding-top:40px;padding-bottom:72px">
+<div class="role">
+<div>
+<h2 style="font-size:clamp(30px,4.5vw,44px);margin-bottom:12px">¿Qué te tocaría?</h2>
+<p style="margin:0;font-size:18px;color:#E4E9FF">En la asamblea los papeles se sortean. Así no mandan siempre los mismos.</p>
+</div>
+<div>
+<div class="roleout" id="roleOut" aria-live="polite">¿?</div>
+<button type="button" class="pill big accent" style="width:100%;min-height:56px;font-size:18px" id="spin">Sortea tu rol</button>
+</div>
+</div>
+</section>
+
+<section style="background:#F2F0E8;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+<div class="wrap" style="padding-top:64px;padding-bottom:64px">
+<h2 style="margin-bottom:24px">6 meses, de la idea a la plaza</h2>
+<div class="months" id="months"></div>
+<p style="margin:0;font-size:19px;font-weight:500;min-height:30px" id="monthText"></p>
+</div>
+</section>
+
+<section id="unete" style="max-width:720px;margin:0 auto;padding:72px 24px 88px">
+<h2 style="font-size:clamp(36px,6vw,56px);line-height:1;margin-bottom:8px">¿Te apuntas?</h2>
+<p style="margin:0 0 28px;color:var(--muted)">Así sería apuntarse: 30 segundos, y la idea se termina de montar en la asamblea.</p>
+<form id="form">
+<div class="field"><label for="grupo">Nombre del grupo</label><input id="grupo" type="text" placeholder="Ej. Los de la plaza"></div>
+<div class="field"><label for="idea">Su idea en una frase</label><input id="idea" type="text" placeholder="Ej. Revivir la plaza de al lado del insti"></div>
+<div class="field"><label for="contacto">Instagram, TikTok o email del grupo</label><input id="contacto" type="text" placeholder="@tugrupo"></div>
+<div class="check"><input id="edad" type="checkbox"><label for="edad">Somos 5 o más y tenemos entre 14 y 18 años</label></div>
+<button type="submit" class="pill big accent" style="min-height:58px;font-size:18px">Enviar propuesta</button>
+<p class="small">Es una demostración: no se guarda ni se envía ningún dato.</p>
+</form>
+<div class="result" id="sent" hidden style="border:2px solid var(--ink)">
+<p class="display" style="font-size:32px;margin:0">¡Así de fácil!</p>
+<p style="margin:0;font-size:18px">Cuando el programa exista, aquí empezaría tu propuesta. De momento es una idea de proyecto universitario.</p>
+</div>
+</section>
+
+<footer>
+<div class="wrap foot">
+<div><span class="display" style="color:#FBFAF6;font-size:18px">[NOMBRE DEL PROYECTO]</span> · Tu barrio, tus reglas</div>
+<div>[@tucuenta] · Propuesta de proyecto de participación juvenil</div>
+</div>
+</footer>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+
+  // Monta tu plaza
+  var ideas = [
+    {id:'sombra', label:'Sombra', d:'M3 12a9 9 0 0 1 18 0H3z M12 12v8'},
+    {id:'mural', label:'Mural', d:'M4 20l4-1 10-10-3-3L5 16l-1 4z M14 7l3 3'},
+    {id:'musica', label:'Música', d:'M9 18V5l11-2v13 M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0z M20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z'},
+    {id:'deporte', label:'Deporte', d:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M3 12h18 M12 3c3 3 3 15 0 18 M12 3c-3 3-3 15 0 18'},
+    {id:'huerto', label:'Huerto', d:'M12 21V11 M12 11C12 6 8 4 4 4c0 5 3 7 8 7z M12 13c0-4 3-6 8-6 0 4-3 6-8 6z'},
+    {id:'otra', label:'Tu idea', d:'M12 5v14 M5 12h14'}
+  ];
+  var picks = {};
+  ideas.forEach(function(it){
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'idea'; b.setAttribute('aria-pressed','false');
+    b.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+it.d+'"></path></svg>' + it.label;
+    b.addEventListener('click', function(){ picks[it.id] = !picks[it.id]; b.setAttribute('aria-pressed', picks[it.id] ? 'true' : 'false'); drawPlaza(); });
+    $('ideas').appendChild(b);
+  });
+  function drawPlaza(){
+    var chosen = ideas.filter(function(i){ return picks[i.id]; });
+    var n = chosen.length;
+    $('plazaCount').textContent = n + '/6';
+    $('plazaFill').style.width = Math.round(n/6*100) + '%';
+    $('plaza').style.background = n === 0 ? '#DEDCD3' : n < 3 ? '#EEF6D2' : n < 6 ? '#E0F5A0' : 'var(--accent)';
+    $('plazaMsg').textContent = n === 0 ? 'Esta plaza está muerta. Toca ideas para revivirla.' : n < 6 ? 'Va cogiendo vida. ¿Qué más le pondrías?' : '¡Plaza revivida! Ahora imagina que lo decides tú de verdad.';
+    $('chips').innerHTML = '';
+    chosen.forEach(function(c){ var s = document.createElement('span'); s.className = 'chip'; s.textContent = c.label; $('chips').appendChild(s); });
+  }
+
+  // Verdad o mito
+  var qs = [
+    {t:'Necesitas ir a un instituto para participar.', truth:false, why:'Puedes venir desde un club, un centro juvenil o por tu cuenta.'},
+    {t:'Con 5 amigos ya pueden abrir una propuesta.', truth:true, why:'No hace falta que nadie los invite: el proceso lo abren ustedes.'},
+    {t:'Al final elige un jurado de adultos.', truth:false, why:'Deciden los jóvenes con su voto. Los adultos solo ayudan si se lo piden.'},
+    {t:'Lo que se vota se hace de verdad.', truth:true, why:'Habría dinero reservado por el ayuntamiento para hacerlo real.'},
+    {t:'Solo vale proponer cosas “de jóvenes”.', truth:false, why:'El tema es libre: puede ser algo para todo el barrio.'}
+  ];
+  var qi = 0, score = 0, answered = false;
+  function drawQ(){
+    var done = qi >= qs.length;
+    $('qCard').hidden = done; $('qResult').hidden = !done;
+    $('qCount').textContent = done ? '5/5' : (qi+1) + '/5';
+    if (done){
+      $('score').textContent = score + '/5';
+      $('scoreMsg').textContent = score === 5 ? 'Te lo sabes todo. Solo falta tu grupo.' : score >= 3 ? 'Casi experto. Lo demás lo aprendes en la asamblea.' : 'Ahora ya sabes que aquí decides tú.';
+      return;
+    }
+    $('qText').textContent = qs[qi].t;
+    $('qBtns').hidden = answered; $('qFb').hidden = !answered; $('qNext').hidden = !answered;
+    $('qNext').textContent = qi === qs.length - 1 ? 'Ver resultado' : 'Siguiente';
+  }
+  function answer(v){
+    if (answered) return;
+    var q = qs[qi], ok = v === q.truth;
+    if (ok) score++;
+    answered = true;
+    $('fbBox').className = 'fb ' + (ok ? 'ok' : 'no');
+    $('fbTitle').textContent = (ok ? '¡Bien! ' : 'Casi. ') + (q.truth ? 'Es verdad.' : 'Es un mito.');
+    $('fbWhy').textContent = q.why;
+    drawQ();
+  }
+  $('sayTrue').addEventListener('click', function(){ answer(true); });
+  $('sayMyth').addEventListener('click', function(){ answer(false); });
+  $('qNext').addEventListener('click', function(){ qi++; answered = false; drawQ(); });
+  $('qAgain').addEventListener('click', function(){ qi = 0; score = 0; answered = false; drawQ(); });
+
+  // Niveles
+  var levels = [
+    {title:'Abres', text:'Junta a 4 amigos y plantea una idea o algo que falta en tu barrio.'},
+    {title:'Asamblea', text:'Se reúnen solo jóvenes. Los papeles se sortean y ustedes ponen las normas.'},
+    {title:'Votación', text:'Se escribe el proyecto con el dinero que hay y lo votan todos los jóvenes.'},
+    {title:'Ajuste', text:'Si no cuadra con el presupuesto, lo reformulan ustedes. Nadie lo cambia por ti.'},
+    {title:'Se hace', text:'Se pone en marcha, ustedes hacen el seguimiento y valoran si sirvió.'}
+  ];
+  var lv = 0, lvBtns = [];
+  levels.forEach(function(l, i){
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'lv';
+    b.innerHTML = '<small>Nivel ' + (i+1) + '</small><span>' + l.title + '</span>';
+    b.addEventListener('click', function(){ lv = i; drawLv(); });
+    $('levels').appendChild(b); lvBtns.push(b);
+  });
+  function drawLv(){
+    lvBtns.forEach(function(b, i){ b.className = 'lv' + (i === lv ? ' on' : i < lv ? ' done' : ''); b.setAttribute('aria-pressed', i === lv ? 'true' : 'false'); });
+    $('lvFill').style.width = Math.round((lv+1)/5*100) + '%';
+    $('lvText').textContent = levels[lv].text;
+    $('lvNext').textContent = lv === 4 ? 'Volver al nivel 1' : 'Siguiente nivel';
+  }
+  $('lvNext').addEventListener('click', function(){ lv = (lv + 1) % 5; drawLv(); });
+
+  // Sorteo de rol
+  var roles = ['Pones las normas','Eliges propuestas','Redactas el proyecto','Haces el seguimiento','Valoras el resultado'];
+  var role = null;
+  $('spin').addEventListener('click', function(){
+    var r = roles[Math.floor(Math.random() * roles.length)];
+    if (r === role) r = roles[(roles.indexOf(r) + 1) % roles.length];
+    role = r; $('roleOut').textContent = r; $('spin').textContent = 'Sortear otra vez';
+  });
+
+  // Meses
+  var months = [
+    'Mes 1 · Se abren las propuestas y nace la asamblea.',
+    'Mes 2 · Se escriben las propuestas y se ajustan al dinero.',
+    'Mes 3 · Votación joven del proyecto final.',
+    'Mes 4 · Se pone en marcha. Ustedes vigilan que se cumpla.',
+    'Mes 5 · Sigue en marcha, con seguimiento joven.',
+    'Mes 6 · Se valora qué tal ha ido y otro grupo coge el relevo.'
+  ];
+  var mi = 0, mBtns = [];
+  months.forEach(function(t, i){
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'm'; b.textContent = 'M' + (i+1);
+    b.addEventListener('click', function(){ mi = i; drawM(); });
+    $('months').appendChild(b); mBtns.push(b);
+  });
+  function drawM(){
+    mBtns.forEach(function(b, i){ b.className = 'm' + (i === mi ? ' on' : i < mi ? ' past' : ''); b.setAttribute('aria-pressed', i === mi ? 'true' : 'false'); });
+    $('monthText').textContent = months[mi];
+  }
+
+  // Formulario (demostración)
+  $('form').addEventListener('submit', function(e){ e.preventDefault(); $('form').hidden = true; $('sent').hidden = false; });
+
+  drawPlaza(); drawQ(); drawLv(); drawM();
+})();
+</script>
+</body>
+</html>
